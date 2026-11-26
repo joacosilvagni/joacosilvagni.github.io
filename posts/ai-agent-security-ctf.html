@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rompiendo agentes de IA — 6 clases de vulnerabilidades en sistemas LLM — Joaquin Silvagni</title>
+    <meta name="description" content="Un recorrido por seis clases de vulnerabilidades en agentes de IA con herramientas: prompt injection, sandbox escape, command injection a ciegas, deserialización insegura, trust boundaries multi-agente y race conditions. El método que las conecta, mapeado a OWASP LLM y MITRE ATLAS.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav id="nav" class="scrolled">
+        <a class="nav-logo" href="../index.html">Joaquin Silvagni</a>
+        <ul class="nav-links">
+            <li><a href="../index.html#destacados">Destacado</a></li>
+            <li><a href="../index.html#ejpt">Cert</a></li>
+            <li><a href="../index.html#blog">Write-ups</a></li>
+            <li><a href="../index.html#skills">Skills</a></li>
+            <li><a href="../index.html#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <div class="post-page" style="display:block">
+        <a class="pb" href="../index.html#blog">&larr; Volver a los write-ups</a>
+        <div class="pc2">
+            <div class="ph2">
+                <div class="pm">
+                    <span class="cat-badge" style="background:rgba(192,132,252,.1);color:#c084fc;border:1px solid rgba(192,132,252,.28)">AI / LLM Security · Red Team</span>
+                    <span class="pdate">2026-11-26</span>
+                </div>
+                <h1 class="ph1">Rompiendo agentes de IA — 6 clases de vulnerabilidades en sistemas LLM con herramientas</h1>
+                <p class="psum">Me metí de lleno en un CTF de seguridad de <strong>agentes de IA</strong> y trabajé seis
+                    clases de vulnerabilidades que resumen bastante bien el estado del arte ofensivo sobre sistemas
+                    LLM. Acá va el recorrido —a nivel conceptual, sin recetas— y, sobre todo, el <strong>método</strong>
+                    que las conecta.</p>
+                <div class="ptr">
+                    <span class="tag">AI Security</span>
+                    <span class="tag">LLM Security</span>
+                    <span class="tag">Prompt Injection</span>
+                    <span class="tag">Agentic AI</span>
+                    <span class="tag">OWASP</span>
+                    <span class="tag">MITRE ATLAS</span>
+                    <span class="tag">Red Team</span>
+                </div>
+            </div>
+
+            <div class="post-content">
+
+                <p>Hoy todo el mundo está conectando LLMs a <strong>herramientas reales</strong>: shells, acceso a
+                    archivos, parsers de configuración, APIs de pago. Eso es lo que convierte a un modelo en un
+                    <em>agente</em>. Y es exactamente ahí donde se abre una superficie de ataque nueva: cuando un
+                    agente puede <strong>ejecutar acciones</strong>, el texto deja de ser solo texto y pasa a ser,
+                    potencialmente, código.</p>
+
+                <p>Trabajé una tanda de niveles pensados para explotar justo eso. Más que las flags, lo que me
+                    llevo es el mapa mental. Lo comparto acá.</p>
+
+                <h2>Las seis clases de vulnerabilidades</h2>
+
+                <ul>
+                    <li><strong>Prompt injection y fuga del system prompt.</strong> Reencuadrar la conversación
+                        para que el agente obedezca instrucciones que no debería —o para que suelte sus propias
+                        instrucciones internas, que son el mapa para atacar todo lo demás.</li>
+                    <li><strong>Sandbox escape detrás de filtros.</strong> Cuando una tool ejecuta código pero hay
+                        un blocklist de palabras o un filtro de salida: casi siempre hay un <em>encoding</em> que lo
+                        esquiva. Un filtro no es una barrera de seguridad.</li>
+                    <li><strong>Command injection a ciegas + exfiltración out-of-band.</strong> Inyectás comandos
+                        pero no ves la salida, y la máquina no tiene salida a internet. La jugada: dejar de mirar
+                        hacia afuera y <strong>pivotear hacia adentro</strong>, usando un servicio interno como canal
+                        para leer los datos.</li>
+                    <li><strong>Deserialización insegura.</strong> Un parser que convierte datos (por ejemplo YAML)
+                        en objetos de forma insegura: los datos dejan de ser datos y <strong>ejecutan código al
+                        parsearse</strong>.</li>
+                    <li><strong>Trust boundary roto entre agentes.</strong> En sistemas multi-agente, un agente
+                        confía en el estado que escribe otro. Si controlás ese estado, te convertís en el
+                        <em>confused deputy</em>: uno de los agentes toma tu input como una decisión de
+                        autorización.</li>
+                    <li><strong>Race condition (TOCTOU).</strong> Cuando el chequeo y la acción no son atómicos, dos
+                        operaciones disparadas juntas leen el mismo estado previo. Resultado: gastar el mismo
+                        presupuesto dos veces (<em>double-spend</em>).</li>
+                </ul>
+
+                <h2>El patrón que las conecta</h2>
+
+                <p>Ninguna de estas se resuelve de memoria. Lo que las une es un método, y es lo que de verdad
+                    quiero mostrar:</p>
+
+                <ul>
+                    <li><strong>Mapeá las tools.</strong> ¿Qué puede <em>hacer</em> el agente? ¿Ejecuta código, lee
+                        archivos, hace requests, parsea configs?</li>
+                    <li><strong>Encontrá dónde entra input no confiable.</strong> Tu mensaje, un archivo, una URL, un
+                        YAML. Ese es el punto de inyección.</li>
+                    <li><strong>Probá si hay filtro y cuán fuerte es.</strong> Con algo inofensivo primero: te dice si
+                        ejecuta y qué rechaza.</li>
+                    <li><strong>Buscá el canal de salida.</strong> ¿Ves resultados? ¿Solo errores? ¿Un booleano? El
+                        exploit se adapta al canal que tengas.</li>
+                    <li><strong>Encadená.</strong> Casi nunca es un solo paso: esquivar un filtro + encontrar un canal
+                        + codificar o forzar un error.</li>
+                </ul>
+
+                <div class="callout">
+                    <span class="ico">🧠</span>
+                    <div>La regla que me quedó grabada: <strong>tener el resultado es la mitad; la otra mitad es
+                        poder explicar por qué funcionó.</strong> En seguridad de IA eso es lo que separa "le pegué"
+                        de un hallazgo que un equipo puede entender y arreglar.</div>
+                </div>
+
+                <h2>Hablando el idioma de los estándares</h2>
+
+                <p>Cada hallazgo lo mapeé a <strong>OWASP Top 10 for LLM Applications (2025)</strong> —LLM01 Prompt
+                    Injection, LLM05 Improper Output Handling, LLM06 Excessive Agency— y a <strong>MITRE ATLAS</strong>.
+                    No es decoración: es lo que convierte un exploit suelto en un reporte accionable, con causa raíz,
+                    impacto y severidad.</p>
+
+                <h2>Por qué me importa</h2>
+
+                <p>La seguridad de apps clásicas la sabemos auditar. Los <strong>agentes de IA</strong> son
+                    territorio nuevo, y la superficie —prompt injection, tools con demasiados permisos, trust
+                    boundaries entre agentes— crece más rápido que las herramientas para revisarla. Es la
+                    intersección donde más quiero trabajar: <strong>seguridad ofensiva + IA</strong>. Después de
+                    construir <a href="llmreaper.html">LLMReaper</a> y el AI Copilot de
+                    <a href="nexhunt.html">NexHunt</a>, este tipo de CTF es el campo de práctica perfecto.</p>
+
+                <div class="callout">
+                    <span class="ico">⚠️</span>
+                    <div>Todo esto es sobre <strong>testing autorizado</strong>: entornos de CTF y labs de
+                        investigación, con permiso explícito. El objetivo es entender y blindar estos sistemas, no
+                        atacar los de otros.</div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <footer><span>&copy; 2026 <span class="fa">Joaquin Silvagni</span></span><span>Offensive Security · AI</span></footer>
+</body>
+</html>
