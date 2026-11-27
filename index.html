@@ -10,6 +10,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/style.css" />
+    <style>
+        .lang-toggle{font-family:var(--mono,monospace);font-size:.7rem;font-weight:600;letter-spacing:.08em;background:transparent;color:inherit;border:1px solid currentColor;border-radius:6px;padding:.25rem .55rem;cursor:pointer;opacity:.7;transition:opacity .15s}
+        .lang-toggle:hover{opacity:1}
+    </style>
 </head>
 
 <body>
@@ -17,10 +21,11 @@
     <nav id="nav">
         <a class="nav-logo" href="index.html">Joaquin Silvagni</a>
         <ul class="nav-links">
-            <li><a href="#destacados">Destacado</a></li>
-            <li><a href="#ejpt">Cert</a></li>
-            <li><a href="#blog">Write-ups</a></li>
-            <li><a href="#contacto">Contacto</a></li>
+            <li><a href="#destacados" data-en="Featured">Destacado</a></li>
+            <li><a href="#ejpt" data-en="Cert">Cert</a></li>
+            <li><a href="#blog" data-en="Write-ups">Write-ups</a></li>
+            <li><a href="#contacto" data-en="Contact">Contacto</a></li>
+            <li><button id="langToggle" class="lang-toggle" type="button" aria-label="Switch language">EN</button></li>
         </ul>
     </nav>
 
@@ -30,7 +35,7 @@
             <div class="hero-content">
                 <div class="hero-tag fi">Offensive Security · Tooling</div>
                 <h1 class="fi"><span class="accent">Joaquin</span><br>Silvagni</h1>
-                <p class="hero-desc fi">Pentester certificado <strong>eJPT</strong> y creador de herramientas
+                <p class="hero-desc fi" data-en="&lt;strong&gt;eJPT&lt;/strong&gt;-certified pentester and offensive tooling developer. I build &lt;strong&gt;tooling for bug bounty and red team&lt;/strong&gt;, and document what I find in technical write-ups.">Pentester certificado <strong>eJPT</strong> y creador de herramientas
                     ofensivas. Construyo <strong>tooling para bug bounty y red team</strong>, y documento lo que
                     encuentro en write-ups técnicos.</p>
                 <div class="hero-badges fi">
@@ -42,15 +47,15 @@
                     <span class="badge">Python</span>
                 </div>
                 <div class="hero-cta fi">
-                    <a class="btn btn-primary" href="#destacados">Ver trabajo destacado →</a>
+                    <a class="btn btn-primary" href="#destacados" data-en="See featured work →">Ver trabajo destacado →</a>
                     <a href="https://github.com/joacosilvagni" target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a>
                 </div>
             </div>
 
             <aside class="hero-panel fi">
                 <div class="hp-top">
-                    <span class="hp-k">Credenciales &amp; perfiles</span>
-                    <span class="hp-avail">Disponible</span>
+                    <span class="hp-k" data-en="Credentials &amp; profiles">Credenciales &amp; perfiles</span>
+                    <span class="hp-avail" data-en="Available">Disponible</span>
                 </div>
                 <a class="plat" style="--pc:#e3b34e" href="https://certs.ine.com/e4876364-c804-447b-a9aa-7e368057b1f0" target="_blank" rel="noopener">
                     <span class="logo">
@@ -62,7 +67,7 @@
                     </span>
                     <span class="meta">
                         <span class="nm">eJPT · INE Security</span>
-                        <span class="ds">Credencial verificada</span>
+                        <span class="ds" data-en="Verified credential">Credencial verificada</span>
                     </span>
                     <span class="go">↗</span>
                 </a>
@@ -74,7 +79,7 @@
                     </span>
                     <span class="meta">
                         <span class="nm">Hack The Box</span>
-                        <span class="ds">Ver mi perfil &amp; ranking</span>
+                        <span class="ds" data-en="View my profile &amp; ranking">Ver mi perfil &amp; ranking</span>
                     </span>
                     <span class="go">↗</span>
                 </a>
@@ -97,9 +102,9 @@
 
     <!-- DESTACADOS / FLAGSHIP TOOLS -->
     <div class="sw" id="destacados">
-        <div class="sl">Trabajo destacado</div>
-        <h2 class="st">Herramientas que construí</h2>
-        <p class="sec-lead">Dos proyectos propios end-to-end: diseño, desarrollo y publicación. Son el trabajo
+        <div class="sl" data-en="Featured work">Trabajo destacado</div>
+        <h2 class="st" data-en="Tools I built">Herramientas que construí</h2>
+        <p class="sec-lead" data-en="Two end-to-end projects of my own: design, development and release. The work I'm most proud of.">Dos proyectos propios end-to-end: diseño, desarrollo y publicación. Son el trabajo
             del que estoy más orgulloso.</p>
         <div class="feat-grid" id="featured-container"></div>
     </div>
@@ -108,26 +113,26 @@
 
     <!-- CERTIFICACIÓN -->
     <div class="sw" id="ejpt">
-        <div class="sl">Certificación</div>
+        <div class="sl" data-en="Certification">Certificación</div>
         <h2 class="st">eJPT — eLearnSecurity</h2>
         <div class="ejpt-card">
             <div>
                 <div class="ejpt-title">Junior Penetration Tester</div>
                 <div class="ejpt-sub">eLearnSecurity / INE Security</div>
-                <p class="ejpt-desc">Certificación 100% práctica: un laboratorio en vivo donde hay que comprometer
+                <p class="ejpt-desc" data-en="A 100% hands-on certification: a live lab where you have to compromise a full network applying recon, exploitation and post-exploitation. Passed with solid results.">Certificación 100% práctica: un laboratorio en vivo donde hay que comprometer
                     una red completa aplicando reconocimiento, explotación y post-explotación. Aprobada con
                     resultados sólidos.</p>
                 <div class="ejpt-topics">
                     <span class="tt">Network Pentesting</span>
                     <span class="tt">Web App Attacks</span>
-                    <span class="tt">Enumeración</span>
+                    <span class="tt" data-en="Enumeration">Enumeración</span>
                     <span class="tt">Pivoting</span>
                     <span class="tt">Exploitation</span>
                     <span class="tt">Post-Exploitation</span>
                     <span class="tt">Metasploit</span>
                     <span class="tt">Burp Suite</span>
                 </div>
-                <a class="ejpt-verify" href="https://certs.ine.com/e4876364-c804-447b-a9aa-7e368057b1f0" target="_blank" rel="noopener">Verificar credencial ↗</a>
+                <a class="ejpt-verify" href="https://certs.ine.com/e4876364-c804-447b-a9aa-7e368057b1f0" target="_blank" rel="noopener" data-en="Verify credential ↗">Verificar credencial ↗</a>
             </div>
             <a class="ejpt-badge-box" href="https://certs.ine.com/e4876364-c804-447b-a9aa-7e368057b1f0" target="_blank" rel="noopener">
                 <div class="ejpt-badge-icon">🎯</div>
@@ -141,8 +146,8 @@
     <!-- BLOG -->
     <div class="sw" id="blog">
         <div class="sl">Write-ups & Research</div>
-        <h2 class="st">Notas técnicas</h2>
-        <p class="sec-lead">Máquinas de HackTheBox, labs de PortSwigger y teoría de seguridad web, resueltos y
+        <h2 class="st" data-en="Technical notes">Notas técnicas</h2>
+        <p class="sec-lead" data-en="HackTheBox machines, PortSwigger labs and web-security theory, solved and explained step by step.">Máquinas de HackTheBox, labs de PortSwigger y teoría de seguridad web, resueltos y
             explicados paso a paso.</p>
         <div class="filters" id="filters-container"></div>
         <div class="ag" id="cards-container"></div>
@@ -152,28 +157,28 @@
 
     <!-- PROYECTOS -->
     <div class="sw" id="proyectos">
-        <div class="sl">GitHub · Más código</div>
-        <h2 class="st">Otros proyectos</h2>
+        <div class="sl" data-en="GitHub · More code">GitHub · Más código</div>
+        <h2 class="st" data-en="Other projects">Otros proyectos</h2>
         <div class="pg">
             <a class="pc" href="https://github.com/joacosilvagni/littlebastard" target="_blank" rel="noopener">
                 <div class="ph"><span class="pi">🐍</span><span class="pl"><span class="ld lang-python"></span>Python</span></div>
                 <div class="pn">littlebastard</div>
-                <div class="pd">RAT en Python con sockets. Ejecuta comandos remotos, lista archivos y más.</div>
+                <div class="pd" data-en="Python socket-based RAT. Runs remote commands, lists files and more.">RAT en Python con sockets. Ejecuta comandos remotos, lista archivos y más.</div>
             </a>
             <a class="pc" href="https://github.com/joacosilvagni/harder-tryhackme" target="_blank" rel="noopener">
                 <div class="ph"><span class="pi">📝</span><span class="pl"><span class="ld lang-md"></span>Markdown</span></div>
                 <div class="pn">harder-tryhackme</div>
-                <div class="pd">Write-up Harder (TryHackMe). .git expuesto, HMAC bypass type juggling PHP 7.3, RCE web.</div>
+                <div class="pd" data-en="Harder write-up (TryHackMe). Exposed .git, HMAC bypass via PHP 7.3 type juggling, web RCE.">Write-up Harder (TryHackMe). .git expuesto, HMAC bypass type juggling PHP 7.3, RCE web.</div>
             </a>
             <a class="pc" href="https://github.com/joacosilvagni/thm-cheese" target="_blank" rel="noopener">
                 <div class="ph"><span class="pi">🧀</span><span class="pl"><span class="ld lang-md"></span>Markdown</span></div>
                 <div class="pn">thm-cheese</div>
-                <div class="pd">WriteUp Cheese CTF en TryHackMe paso a paso.</div>
+                <div class="pd" data-en="Cheese CTF (TryHackMe) write-up, step by step.">WriteUp Cheese CTF en TryHackMe paso a paso.</div>
             </a>
             <a class="pc" href="https://github.com/joacosilvagni/ikiai" target="_blank" rel="noopener">
                 <div class="ph"><span class="pi">🌐</span><span class="pl"><span class="ld lang-html"></span>HTML</span></div>
                 <div class="pn">ikiai</div>
-                <div class="pd">Proyecto web personal. Activo y en desarrollo.</div>
+                <div class="pd" data-en="Personal web project. Active and in development.">Proyecto web personal. Activo y en desarrollo.</div>
             </a>
         </div>
     </div>
@@ -182,14 +187,14 @@
 
     <!-- SKILLS -->
     <div class="sw" id="skills">
-        <div class="sl">Stack técnico</div>
-        <h2 class="st">Herramientas & Skills</h2>
+        <div class="sl" data-en="Tech stack">Stack técnico</div>
+        <h2 class="st" data-en="Tools &amp; Skills">Herramientas & Skills</h2>
         <div class="sg">
             <div class="sk">
-                <div class="skt">Reconocimiento</div>
+                <div class="skt" data-en="Reconnaissance">Reconocimiento</div>
                 <ul class="skl">
                     <li class="ski">Nmap / Masscan / naabu</li>
-                    <li class="ski">subfinder / amass (subdominios)</li>
+                    <li class="ski" data-en="subfinder / amass (subdomains)">subfinder / amass (subdominios)</li>
                     <li class="ski">httpx / gowitness (probing)</li>
                     <li class="ski">ffuf / gobuster / dirsearch</li>
                     <li class="ski">katana / gau / waybackurls</li>
@@ -198,7 +203,7 @@
                 </ul>
             </div>
             <div class="sk">
-                <div class="skt">Explotación Web</div>
+                <div class="skt" data-en="Web Exploitation">Explotación Web</div>
                 <ul class="skl">
                     <li class="ski">Burp Suite</li>
                     <li class="ski">SQL / NoSQL Injection</li>
@@ -215,16 +220,16 @@
                 <ul class="skl">
                     <li class="ski">C2 frameworks (Discord / HTTP)</li>
                     <li class="ski">Payloads fileless / in-memory</li>
-                    <li class="ski">Evasión AV / sandbox</li>
+                    <li class="ski" data-en="AV / sandbox evasion">Evasión AV / sandbox</li>
                     <li class="ski">Privilege Escalation</li>
-                    <li class="ski">Pivoting &amp; movimiento lateral</li>
-                    <li class="ski">Persistencia · Metasploit</li>
+                    <li class="ski" data-en="Pivoting &amp; lateral movement">Pivoting &amp; movimiento lateral</li>
+                    <li class="ski" data-en="Persistence · Metasploit">Persistencia · Metasploit</li>
                 </ul>
             </div>
             <div class="sk">
-                <div class="skt">Desarrollo & Tooling</div>
+                <div class="skt" data-en="Development &amp; Tooling">Desarrollo & Tooling</div>
                 <ul class="skl">
-                    <li class="ski">Python (tooling ofensivo)</li>
+                    <li class="ski" data-en="Python (offensive tooling)">Python (tooling ofensivo)</li>
                     <li class="ski">Bash scripting</li>
                     <li class="ski">APK Analysis (apktool)</li>
                     <li class="ski">HTML / CSS / JS</li>
@@ -235,9 +240,9 @@
 
     <!-- CONTACTO -->
     <div class="cs" id="contacto">
-        <div class="sl" style="justify-content:center;margin-bottom:1rem">Contacto</div>
-        <h2 class="ct">¿Hablamos?</h2>
-        <p class="csub">Abierto a oportunidades en seguridad ofensiva, bug bounty y pentesting.</p>
+        <div class="sl" style="justify-content:center;margin-bottom:1rem" data-en="Contact">Contacto</div>
+        <h2 class="ct" data-en="Let's talk?">¿Hablamos?</h2>
+        <p class="csub" data-en="Open to opportunities in offensive security, bug bounty and pentesting.">Abierto a oportunidades en seguridad ofensiva, bug bounty y pentesting.</p>
         <div class="cl">
             <a href="mailto:joaquinsilvagni@gmail.com" class="btn btn-primary">Email →</a>
             <a href="https://github.com/joacosilvagni" target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a>
@@ -367,8 +372,8 @@
             { id: "htb", name: "HackTheBox", color: "#a3e635" },
             { id: "web", name: "Web Security", color: "#60a5fa" },
             { id: "portswigger", name: "PortSwigger Labs", color: "#fb923c" },
-            { id: "tool", name: "Herramientas", color: "#e3b34e" },
-            { id: "theory", name: "Teoría / OWASP", color: "#94a3b8" },
+            { id: "tool", name: "Herramientas", name_en: "Tools", color: "#e3b34e" },
+            { id: "theory", name: "Teoría / OWASP", name_en: "Theory / OWASP", color: "#94a3b8" },
             { id: "bugbounty", name: "Bug Bounty", color: "#818cf8" }
         ];
 
@@ -379,13 +384,15 @@
             {
                 id: 101, cat: "tool", featured: true,
                 title: "NexHunt — La plataforma de Bug Bounty que construí",
+                title_en: "NexHunt — The Bug Bounty platform I built",
                 date: "2026-06-20",
                 desc: "Una app de escritorio que encadena 20+ herramientas de recon, escaneo y explotación en un solo flujo. La construí, la mantengo y hoy la vendo. Cómo funciona y por qué existe.",
+                desc_en: "A desktop app that chains 20+ recon, scanning and exploitation tools into a single flow. I built it, I maintain it, and I sell it today. How it works and why it exists.",
                 tags: ["Bug Bounty", "Recon", "Nuclei", "Shodan", "Creador"],
                 url: "posts/nexhunt.html",
                 img: "files/img/nexhunt-recon-pipeline.png",
                 brand: "#2ecc71",
-                role: "Creador",
+                role: "Creador", role_en: "Creator",
                 price: "PRO · $20 lifetime",
                 shop: "https://nexhunt.myshopify.com/",
                 repo: "https://github.com/sentinelsec-org/nexhunt"
@@ -393,116 +400,144 @@
             {
                 id: 102, cat: "tool", featured: true,
                 title: "LLMReaper — Una IA atacante contra LLMs en Ollama",
+                title_en: "LLMReaper — An attacker AI against LLMs on Ollama",
                 date: "2026-05-15",
                 desc: "Un red-team para modelos locales: una IA atacante que genera jailbreaks e inyecciones de prompt, escanea endpoints de Ollama, cruza CVEs y explica lo que rompió.",
+                desc_en: "A red-team for local models: an attacker AI that generates jailbreaks and prompt injections, scans Ollama endpoints, cross-references CVEs and explains what it broke.",
                 tags: ["LLM Security", "Ollama", "Prompt Injection", "Red Team"],
                 url: "posts/llmreaper.html",
                 img: "files/img/llmreaper.png",
                 brand: "#f14963",
-                role: "Creador",
+                role: "Creador", role_en: "Creator",
                 repo: "https://github.com/sentinelsec-org/LLMReaper"
             },
             {
                 id: 103, cat: "ai",
                 title: "Rompiendo agentes de IA — 6 clases de vulnerabilidades en sistemas LLM",
+                title_en: "Breaking AI agents — 6 vulnerability classes in LLM systems",
                 date: "2026-11-26",
                 desc: "Recorrido por seis clases de vulnerabilidades en agentes de IA con herramientas —prompt injection, sandbox escape, command injection a ciegas, deserialización insegura, trust boundaries multi-agente y race conditions (TOCTOU)— y el método que las conecta, mapeado a OWASP LLM y MITRE ATLAS.",
+                desc_en: "A tour of six vulnerability classes in tool-wired AI agents —prompt injection, sandbox escape, blind command injection, insecure deserialization, multi-agent trust boundaries and race conditions (TOCTOU)— and the method that connects them, mapped to OWASP LLM and MITRE ATLAS.",
                 tags: ["AI Security", "LLM Security", "Prompt Injection", "Agentic AI", "MITRE ATLAS"],
                 url: "posts/ai-agent-security-ctf.html"
             },
             {
                 id: 12, cat: "htb",
                 title: "HTB Cypher — Cypher Injection en Neo4j, RCE en extensión APOC y escalada con bbot",
+                title_en: "HTB Cypher — Cypher Injection in Neo4j, RCE via APOC extension and bbot privesc",
                 date: "2026-09-02",
                 desc: "Inyección Cypher en Neo4j para saltar el login, RCE encadenando una extensión APOC vulnerable con command injection, reutilización de credenciales para SSH y escalada a root abusando de un CVE de bbot con sudo NOPASSWD.",
+                desc_en: "Cypher injection in Neo4j to bypass login, RCE by chaining a vulnerable APOC extension with command injection, credential reuse for SSH and root escalation abusing a bbot CVE with sudo NOPASSWD.",
                 tags: ["Cypher Injection", "Neo4j", "RCE", "Cred Reuse", "PrivEsc"],
                 url: "posts/cypher.html"
             },
             {
                 id: 11, cat: "htb",
                 title: "HTB Academy — IDOR de rol, Laravel APP_KEY leak (RCE) y escalada por logs de auditoría",
+                title_en: "HTB Academy — Role IDOR, Laravel APP_KEY leak (RCE) and audit-log privesc",
                 date: "2026-08-06",
                 desc: "Cadena completa en Academy: IDOR en el registro para volverse admin, fuga de APP_KEY de Laravel en debug mode (CVE-2018-15133 → RCE), reutilización de credenciales para SSH y escalada a root con logs de auditoría TTY y GTFOBins (composer con sudo).",
+                desc_en: "Full chain on Academy: IDOR at registration to become admin, Laravel APP_KEY leak in debug mode (CVE-2018-15133 → RCE), credential reuse for SSH and root escalation via TTY audit logs and GTFOBins (composer with sudo).",
                 tags: ["IDOR", "Laravel", "CVE-2018-15133", "PrivEsc", "GTFOBins"],
                 url: "posts/academy.html"
             },
             {
                 id: 1, cat: "htb",
                 title: "HackTheBox: Stocker — Bypass a Logins con Inyecciones NoSQL y Escalada de Privilegios en Node.js",
+                title_en: "HackTheBox: Stocker — Login bypass via NoSQL injection and Node.js privesc",
                 date: "2025-04-05",
                 desc: "Bypass de login mediante inyecciones NoSQL en MongoDB, explotación de HTML-to-PDF con LFI, y escalada de privilegios vía path traversal en scripts de Node.js.",
+                desc_en: "Login bypass via NoSQL injection in MongoDB, HTML-to-PDF exploitation with LFI, and privilege escalation via path traversal in Node.js scripts.",
                 tags: ["NoSQL Injection", "LFI", "Node.js", "PrivEsc"],
                 url: "posts/stocker.html"
             },
             {
                 id: 2, cat: "web",
                 title: "JWT Token Manipulation — Vulnerabilidades en Autenticación Web",
+                title_en: "JWT Token Manipulation — Web Authentication Vulnerabilities",
                 date: "2025-04-03",
                 desc: "Análisis completo de técnicas de ataque sobre JWT: fuerza bruta de claves HS256, confusión de algoritmos RS256→HS256, inyección en el campo kid, none algorithm y más.",
+                desc_en: "A full look at JWT attack techniques: HS256 key brute-forcing, RS256→HS256 algorithm confusion, kid field injection, the none algorithm and more.",
                 tags: ["JWT", "Authentication", "Web Security", "Red Team"],
                 url: "posts/jwt-manipulation.html"
             },
             {
                 id: 3, cat: "bugbounty",
                 title: "Jenkins — Lectura Arbitraria de Archivos & PrivEsc ($5k Bug Bounty)",
+                title_en: "Jenkins — Arbitrary File Read & PrivEsc ($5k Bug Bounty)",
                 date: "2025-04-02",
                 desc: "Explotación de lectura arbitraria de archivos en Jenkins 2.44 vía jenkins-cli, extracción de credenciales cifradas, crackeo con Hashcat y RCE mediante Script Console.",
+                desc_en: "Arbitrary file read in Jenkins 2.44 via jenkins-cli, extraction of encrypted credentials, cracking with Hashcat and RCE through the Script Console.",
                 tags: ["Jenkins", "LFI", "Hashcat", "Bug Bounty"],
                 url: "posts/jenkins.html"
             },
             {
                 id: 4, cat: "htb",
                 title: "HTB Instant — APK Analysis, JWT Abuse & SSH Key Extraction",
+                title_en: "HTB Instant — APK Analysis, JWT Abuse & SSH Key Extraction",
                 date: "2025-03-29",
                 desc: "Análisis de APK Android para extraer JWT hardcodeado, explotación de LFI en API REST para obtener clave SSH privada, y escalada vía descifrado de Solar Putty backup.",
+                desc_en: "Android APK analysis to extract a hardcoded JWT, LFI exploitation in a REST API to obtain a private SSH key, and escalation by decrypting a Solar Putty backup.",
                 tags: ["APK Analysis", "JWT", "LFI", "SSH"],
                 url: "posts/instant.html"
             },
             {
                 id: 5, cat: "htb",
                 title: "HTB Devvortex — Joomla CVE-2023-23752 & Apport-cli PrivEsc",
+                title_en: "HTB Devvortex — Joomla CVE-2023-23752 & Apport-cli PrivEsc",
                 date: "2025-03-27",
                 desc: "Explotación de Joomla vulnerable (CVE-2023-23752) para obtener credenciales, reverse shell via template PHP, crackeo de hashes bcrypt y escalada con CVE-2023-1326.",
+                desc_en: "Exploiting a vulnerable Joomla (CVE-2023-23752) to obtain credentials, reverse shell via a PHP template, cracking bcrypt hashes and escalation with CVE-2023-1326.",
                 tags: ["Joomla", "CVE-2023-23752", "RCE", "PrivEsc"],
                 url: "posts/devvortex.html"
             },
             {
                 id: 6, cat: "htb",
                 title: "HTB Postman — Redis Sin Auth, SSH Injection & Webmin RCE",
+                title_en: "HTB Postman — Unauthenticated Redis, SSH Injection & Webmin RCE",
                 date: "2025-03-27",
                 desc: "Inyección de clave SSH en Redis sin autenticación, crackeo de clave RSA privada con John, y RCE en Webmin 1.910 mediante CVE-2019-15107 con Metasploit.",
+                desc_en: "SSH key injection into an unauthenticated Redis, cracking the private RSA key with John, and RCE in Webmin 1.910 via CVE-2019-15107 with Metasploit.",
                 tags: ["Redis", "SSH Injection", "Webmin", "Metasploit"],
                 url: "posts/postman.html"
             },
             {
                 id: 7, cat: "theory",
                 title: "Broken Access Control — Teoría, Tipos y Ejemplos Prácticos",
+                title_en: "Broken Access Control — Theory, Types and Practical Examples",
                 date: "2025-03-27",
                 desc: "Análisis de la vulnerabilidad más crítica según OWASP Top 10: escalación horizontal/vertical, IDOR, mecanismos DAC/MAC/RBAC/ABAC y estrategias de mitigación.",
+                desc_en: "A look at the most critical vulnerability per the OWASP Top 10: horizontal/vertical escalation, IDOR, DAC/MAC/RBAC/ABAC mechanisms and mitigation strategies.",
                 tags: ["OWASP", "IDOR", "Access Control", "Web Security"],
                 url: "posts/broken-access-control.html"
             },
             {
                 id: 8, cat: "tool",
                 title: "Darkord Spyware — Post-Exploitation Framework Móvil",
+                title_en: "Darkord Spyware — Mobile Post-Exploitation Framework",
                 date: "2025-04-19",
                 desc: "Framework de post-explotación con C2 sobre Discord, payload cifrado AES-256 ejecutado en memoria (fileless), evasión anti-VM/sandbox, keylogger en tiempo real y persistencia automatizada.",
+                desc_en: "A post-exploitation framework with C2 over Discord, AES-256 encrypted payload executed in memory (fileless), anti-VM/sandbox evasion, real-time keylogger and automated persistence.",
                 tags: ["C2", "AES-256", "Fileless", "Anti-AV", "Discord"],
                 url: "posts/darkord.html"
             },
             {
                 id: 9, cat: "portswigger",
                 title: "API Testing — Reconocimiento, Endpoints Ocultos y Mass Assignment",
+                title_en: "API Testing — Recon, Hidden Endpoints and Mass Assignment",
                 date: "2025-04-20",
                 desc: "Metodología completa para auditar APIs REST: descubrimiento de documentación, fuzzing de endpoints y métodos HTTP, cambio de Content-Type y explotación de Mass Assignment con laboratorios resueltos de PortSwigger.",
+                desc_en: "A full methodology to audit REST APIs: documentation discovery, endpoint and HTTP-method fuzzing, Content-Type switching and Mass Assignment exploitation with solved PortSwigger labs.",
                 tags: ["API Testing", "Mass Assignment", "Burp Suite", "PortSwigger"],
                 url: "posts/portswigger-api-testing.html"
             },
             {
                 id: 10, cat: "portswigger",
                 title: "Business Logic Vulnerabilities — Fallas de Diseño y 2FA Broken Logic",
+                title_en: "Business Logic Vulnerabilities — Design Flaws and 2FA Broken Logic",
                 date: "2025-04-20",
                 desc: "Análisis de vulnerabilidades por fallos en la lógica de negocio: exceso de confianza en controles del cliente, manipulación de precios en checkout y explotación de 2FA mal implementado mediante fuerza bruta.",
+                desc_en: "A look at business-logic vulnerabilities: excessive trust in client-side controls, price manipulation at checkout and exploitation of poorly implemented 2FA via brute force.",
                 tags: ["Business Logic", "2FA", "Client-Side", "PortSwigger"],
                 url: "posts/portswigger-business-logic.html"
             }
@@ -512,6 +547,14 @@
         // UTILS
         // ═══════════════════════════════════════════════════════════
         let activeFilter = 'all';
+        let LANG = localStorage.getItem('lang') || 'es';
+        function tx(obj, field) { return (LANG === 'en' && obj && obj[field + '_en']) ? obj[field + '_en'] : (obj ? obj[field] : ''); }
+        function catName(cat) { return cat ? ((LANG === 'en' && cat.name_en) ? cat.name_en : cat.name) : ''; }
+        const UI = {
+            es: { tool: 'Herramienta', buy: 'Comprar ↗', readCase: 'Leer el caso', all: 'Todos', read: 'Leer →', uncat: 'Sin categoría', empty: 'No hay posts en esta categoría aún.' },
+            en: { tool: 'Tool', buy: 'Buy ↗', readCase: 'Read the case', all: 'All', read: 'Read →', uncat: 'Uncategorized', empty: 'No posts in this category yet.' }
+        };
+        function ui(k) { return (UI[LANG] || UI.es)[k]; }
 
         function getCat(id) { return CATEGORIES.find(c => c.id === id); }
 
@@ -533,22 +576,22 @@
             feats.forEach(p => {
                 const brand = p.brand || 'var(--accent)';
                 const links = [];
-                if (p.shop) links.push('<a href="' + p.shop + '" target="_blank" rel="noopener">Comprar ↗</a>');
+                if (p.shop) links.push('<a href="' + p.shop + '" target="_blank" rel="noopener">' + ui('buy') + '</a>');
                 if (p.repo) links.push('<a href="' + p.repo + '" target="_blank" rel="noopener">GitHub ↗</a>');
                 const a = document.createElement('a');
                 a.className = 'feat-card';
                 a.href = p.url;
                 a.style.setProperty('--brand', brand);
                 a.innerHTML =
-                    '<div class="feat-media"><img src="' + p.img + '" alt="' + esc(p.title) + '" loading="lazy"></div>' +
+                    '<div class="feat-media"><img src="' + p.img + '" alt="' + esc(tx(p, 'title')) + '" loading="lazy"></div>' +
                     '<div class="feat-body">' +
-                    '<div class="feat-eyebrow"><span class="dot"></span>' + esc((getCat(p.cat) || {}).name || 'Herramienta') +
-                    '<span class="role">' + esc(p.role || '') + '</span></div>' +
-                    '<div class="feat-title">' + esc(p.title) + '</div>' +
-                    '<div class="feat-desc">' + esc(p.desc) + '</div>' +
+                    '<div class="feat-eyebrow"><span class="dot"></span>' + esc(catName(getCat(p.cat)) || ui('tool')) +
+                    '<span class="role">' + esc(tx(p, 'role') || '') + '</span></div>' +
+                    '<div class="feat-title">' + esc(tx(p, 'title')) + '</div>' +
+                    '<div class="feat-desc">' + esc(tx(p, 'desc')) + '</div>' +
                     '<div class="feat-tags">' + (p.tags || []).map(t => '<span>' + esc(t) + '</span>').join('') + '</div>' +
                     '<div class="feat-foot">' +
-                    '<span class="feat-cta">Leer el caso <span class="arrow">→</span></span>' +
+                    '<span class="feat-cta">' + ui('readCase') + ' <span class="arrow">→</span></span>' +
                     (p.price ? '<span class="feat-price">' + esc(p.price) + '</span>' : '') +
                     (links.length ? '<span class="feat-links">' + links.join('') + '</span>' : '') +
                     '</div></div>';
@@ -571,13 +614,13 @@
                 '<span class="adate">' + (post.date || '') + '</span>' +
                 '<div class="ac-main">' +
                 '<div class="ac-top">' +
-                '<span class="cat-badge" style="background:' + hexToRgba(color, .1) + ';color:' + color + ';border:1px solid ' + hexToRgba(color, .25) + '">' + (cat ? cat.name : (post.cat || 'Sin categoría')) + '</span>' +
-                '<span class="atitle">' + post.title + '</span>' +
+                '<span class="cat-badge" style="background:' + hexToRgba(color, .1) + ';color:' + color + ';border:1px solid ' + hexToRgba(color, .25) + '">' + (cat ? catName(cat) : (post.cat || ui('uncat'))) + '</span>' +
+                '<span class="atitle">' + tx(post, 'title') + '</span>' +
                 '</div>' +
-                '<div class="adesc">' + post.desc + '</div>' +
+                '<div class="adesc">' + tx(post, 'desc') + '</div>' +
                 '<div class="atags">' + (post.tags || []).map(t => '<span class="tag">' + t + '</span>').join('') + '</div>' +
                 '</div>' +
-                '<span class="aarrow">Leer →</span>';
+                '<span class="aarrow">' + ui('read') + '</span>';
             return d;
         }
 
@@ -587,7 +630,7 @@
             fc.innerHTML = '';
             const allBtn = document.createElement('button');
             allBtn.className = 'filter-btn' + (activeFilter === 'all' ? ' active' : '');
-            allBtn.textContent = 'Todos (' + base.length + ')';
+            allBtn.textContent = ui('all') + ' (' + base.length + ')';
             allBtn.addEventListener('click', () => { activeFilter = 'all'; renderCards(); });
             fc.appendChild(allBtn);
             CATEGORIES.forEach(cat => {
@@ -595,7 +638,7 @@
                 if (!count) return;
                 const b = document.createElement('button');
                 b.className = 'filter-btn' + (activeFilter === cat.id ? ' active' : '');
-                b.textContent = cat.name + ' (' + count + ')';
+                b.textContent = catName(cat) + ' (' + count + ')';
                 if (activeFilter === cat.id) { b.style.borderColor = cat.color; b.style.color = cat.color; b.style.background = hexToRgba(cat.color, .08); }
                 b.addEventListener('click', () => { activeFilter = cat.id; renderCards(); });
                 fc.appendChild(b);
@@ -605,14 +648,33 @@
             const sorted = [...base].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
             const filtered = activeFilter === 'all' ? sorted : sorted.filter(p => p.cat === activeFilter);
             if (!filtered.length) {
-                cc.innerHTML = '<div style="font-family:var(--mono);font-size:.8rem;color:var(--text-dim);padding:2rem 0">No hay posts en esta categoría aún.</div>';
+                cc.innerHTML = '<div style="font-family:var(--mono);font-size:.8rem;color:var(--text-dim);padding:2rem 0">' + ui('empty') + '</div>';
             } else {
                 filtered.forEach(p => cc.appendChild(buildCard(p)));
             }
         }
 
-        renderFeatured();
-        renderCards();
+        // ═══════════════════════════════════════════════════════════
+        // I18N — toggle de idioma (ES / EN)
+        // ═══════════════════════════════════════════════════════════
+        function applyStatic() {
+            document.querySelectorAll('[data-en]').forEach(el => {
+                if (el.dataset.es === undefined) el.dataset.es = el.innerHTML;
+                el.innerHTML = (LANG === 'en') ? el.dataset.en : el.dataset.es;
+            });
+        }
+        function setLang(lang) {
+            LANG = lang;
+            try { localStorage.setItem('lang', lang); } catch (e) { }
+            document.documentElement.lang = lang;
+            const btn = document.getElementById('langToggle');
+            if (btn) btn.textContent = (lang === 'en') ? 'ES' : 'EN';
+            applyStatic();
+            renderFeatured();
+            renderCards();
+        }
+        document.getElementById('langToggle').addEventListener('click', () => setLang(LANG === 'en' ? 'es' : 'en'));
+        setLang(LANG);
 
         // ═══════════════════════════════════════════════════════════
         // NAV scroll state
